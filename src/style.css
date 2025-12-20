@@ -1,17 +1,61 @@
 @import "tailwindcss";
+@import "./libs/normalize.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-@keyframes move {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(200px);
-    }
+/* =====================
+   Theme (Tailwind v4)
+   ===================== */
+@theme {
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 960px;
+    --breakpoint-xl: 1120px;
 }
-.rect{
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background-color: #f00;
-    animation: 3s move cubic-bezier( 0.00, 1.01, 1.00, 1.01) both alternate;
+
+/* =====================
+   Base styles
+   ===================== */
+*,
+*::before,
+*::after {
+    font-family: "Inter", sans-serif;
+}
+
+html {
+    font-size: 16px;
+}
+
+/* =====================
+   Utilities
+   ===================== */
+@layer utilities {
+    .container {
+        width: 100%;
+        margin-inline: auto;
+        padding-inline: 1rem;
+    }
+
+    @media (min-width: theme(--breakpoint-sm)) {
+        .container {
+            max-width: 640px;
+        }
+    }
+
+    @media (min-width: theme(--breakpoint-md)) {
+        .container {
+            max-width: 768px;
+        }
+    }
+
+    @media (min-width: theme(--breakpoint-lg)) {
+        .container {
+            max-width: 960px;
+        }
+    }
+
+    @media (min-width: theme(--breakpoint-xl)) {
+        .container {
+            max-width: 1120px;
+        }
+    }
 }
